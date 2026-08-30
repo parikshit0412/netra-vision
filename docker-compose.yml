@@ -1,0 +1,14 @@
+services:
+  netra-vision:
+    build: .
+    container_name: netra-vision-app
+    ports:
+      - "8000:8000"   # FastAPI Backend & Swagger Docs (http://localhost:8000/docs)
+      - "8501:8501"   # Streamlit Frontend (http://localhost:8501)
+    env_file:
+      - .env
+    environment:
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+    volumes:
+      - ./uploads:/app/uploads
+    restart: unless-stopped
